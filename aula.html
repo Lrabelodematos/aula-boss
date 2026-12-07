@@ -1185,20 +1185,9 @@
 </div></div>
 
 <script src="motor.js?v=2026-12-07b"></script>
-<nav class="nav-toque" aria-label="Navegar pelos slides">
-  <a href="index.html">&larr; Material</a>
-  <button type="button" data-tecla="ArrowLeft" aria-label="Slide anterior">&lsaquo;</button>
-  <button type="button" data-tecla="ArrowRight" aria-label="Próximo slide">&rsaquo;</button>
-</nav>
-<style>
-.nav-toque{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:9999;font-family:system-ui,sans-serif}
-.nav-toque button,.nav-toque a{min-width:48px;height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(12,18,29,.8);color:#fff;font-size:26px;line-height:46px;text-decoration:none;cursor:pointer}
-.nav-toque a{font-size:15px;font-weight:600}
-</style>
 <script>
 {
   const tecla = (k) => document.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
-  document.querySelectorAll(".nav-toque button").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); tecla(b.dataset.tecla); }));
   let x0 = null, y0 = 0;
   addEventListener("touchstart", (e) => { x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY; }, { passive: true });
   addEventListener("touchend", (e) => {
