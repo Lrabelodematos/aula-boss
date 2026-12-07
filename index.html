@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material da aula · Não Enterre Seu Talento</title>
+<style>
+:root{--bg:#070A10;--p:#101826;--b:rgba(140,170,210,.18);--t:#EAF0F7;--t2:#C3CEDD;--m:#8391A6;--l:#FF7A1A;--l2:#FFA45C;--c:#2BD9F0;--c2:#9AF0FF;--v:#3BE38C;--a:#FFC53D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 10% 0%,rgba(255,122,26,.08),transparent 60%),var(--bg);color:var(--t);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:0 18px 80px}
+a{color:var(--c2)}
+.topo{max-width:880px;margin:0 auto;padding:44px 0 18px}
+.selo{font:600 12px/1 Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--m)}
+h1{font:700 clamp(32px,6vw,52px)/1.05 "Bahnschrift","Segoe UI",sans-serif;margin:14px 0 12px}
+h1 span{color:var(--l)}
+.intro{color:var(--t2);max-width:680px}
+nav{max-width:880px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;text-decoration:none;color:var(--t2);border:1px solid var(--b);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.03)}
+main{max-width:880px;margin:0 auto}
+section{margin-top:44px;padding-top:12px}
+h2{font:700 30px/1.15 "Bahnschrift","Segoe UI",sans-serif;margin-bottom:6px;display:flex;gap:12px;align-items:baseline}
+h2 i{font:600 14px Consolas,monospace;font-style:normal;color:var(--l)}
+h3{font:600 19px/1.3 "Segoe UI",sans-serif;margin:22px 0 8px;color:var(--c2)}
+p,li{color:var(--t2)}
+p+p{margin-top:8px}
+ol,ul{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+b{color:var(--t)}
+.card{background:var(--p);border:1px solid var(--b);border-radius:18px;padding:18px 20px;margin-top:14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;font:600 11px/1 Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:6px;border:1px solid;margin-left:6px;vertical-align:2px}
+.gratis{color:var(--v);border-color:rgba(59,227,140,.5)}
+.pago{color:var(--a);border-color:rgba(255,197,61,.5)}
+.conferir{color:var(--l2);border-color:rgba(255,122,26,.5)}
+.bloco{margin-top:14px;border:1px solid var(--b);border-radius:16px;overflow:hidden;background:#0C121D}
+.bloco-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--b);font:600 13px Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+pre{white-space:pre-wrap;word-wrap:break-word;padding:14px 16px;font:15px/1.55 Consolas,"Cascadia Mono",monospace;color:#DDE7F2;max-height:420px;overflow:auto}
+button.copiar{font:600 14px "Segoe UI",sans-serif;color:#1B0E04;background:var(--l);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+button.copiar.ok{background:var(--v)}
+.baixar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px}
+.btn{display:inline-block;font:600 16px "Segoe UI",sans-serif;color:#1B0E04;background:linear-gradient(135deg,var(--l),var(--l2));text-decoration:none;border-radius:999px;padding:11px 22px}
+.ver{font-size:14px}
+.aviso{border-left:3px solid var(--a);padding:10px 14px;background:rgba(255,197,61,.06);border-radius:8px;margin-top:14px}
+.passos{counter-reset:n;list-style:none;padding:0}
+.passos li{counter-increment:n;position:relative;padding-left:34px;margin:8px 0}
+.passos li::before{content:counter(n);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(43,217,240,.5);color:var(--c);font:700 13px/24px "Segoe UI";text-align:center}
+.cmd{font-family:Consolas,monospace;color:var(--c2)}
+footer{max-width:880px;margin:56px auto 0;color:var(--m);font-size:14px;border-top:1px solid var(--b);padding-top:18px}
+.topo{padding-bottom:10px}
+.guarde{margin-top:16px}
+.rot{display:block;font:600 12px/1 Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--l2)}
+section.raiox{margin-top:12px;padding:20px 18px 18px;border-radius:22px;background:linear-gradient(160deg,rgba(255,122,26,.16),rgba(16,24,38,.92) 55%);border:1px solid rgba(255,122,26,.45)}
+.raiox h2{margin-top:10px}
+.raiox .bloco{border-color:rgba(255,122,26,.35)}
+button.copiar.grande{font-size:17px;padding:11px 26px}
+.dica{font-size:15px;color:var(--m);margin-top:10px}
+details.dia{background:var(--p);border:1px solid var(--b);border-radius:16px;margin-top:10px;overflow:hidden}
+details.dia summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font:600 18px/1.3 "Segoe UI",sans-serif;color:var(--t)}
+details.dia summary::-webkit-details-marker{display:none}
+details.dia summary::after{content:"+";margin-left:auto;padding-left:8px;font:400 26px/1 "Segoe UI",sans-serif;color:var(--c)}
+details.dia[open] summary::after{content:"–"}
+details.dia summary em{font:400 14px "Segoe UI",sans-serif;font-style:normal;color:var(--m)}
+.dn{flex:none;font:700 12px/1 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#1B0E04;background:var(--l);border-radius:999px;padding:6px 10px}
+.dia-corpo{padding:0 16px 18px}
+.dia-corpo .card{background:#0C121D}
+.dia-corpo h3{margin-top:16px}
+blockquote{border-left:3px solid var(--l);padding:6px 14px;margin:10px 0;color:var(--t);font-style:italic}
+.kit-cab{margin-top:56px;padding-top:26px;border-top:1px solid var(--b)}
+.kit-cab h2{margin-top:10px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="selo">Não Enterre Seu Talento · BOSS · 07/12/2026 · @luanmatos.IA</div>
+  <h1>Material <span>da aula</span></h1>
+  <p class="intro">Comece pelo Raio-X. Depois, o desafio de 7 dias e o kit.</p>
+</header>
+<main>
+
+<section id="raio-x" class="raiox">
+  <span class="rot">Comece aqui · dia 1 do desafio</span>
+  <h2>Raio-X do seu negócio</h2>
+  <p>Toque em <b>Copiar</b>, cole no <b>ChatGPT</b>, no <b>Gemini</b> ou no <b>Claude</b> e envie.</p>
+  <div class="bloco"><div class="bloco-topo"><span>Raio-X · pedido para copiar</span><button class="copiar grande" data-alvo="p-raiox">Copiar</button></div><pre id="p-raiox">Você é um consultor de negócios especialista em inteligência artificial para pequenas empresas. Quero descobrir como a IA pode me ajudar.
+
+Faça 3 perguntas para mim, UMA DE CADA VEZ, esperando a minha resposta antes de fazer a próxima:
+1. Qual é o seu negócio (ou a sua ideia, ou o seu trabalho hoje)?
+2. Quais tarefas você repete toda semana e quanto tempo cada uma leva?
+3. O que mais te dá dor de cabeça no dia a dia hoje?
+
+Depois das 3 respostas, me entregue o meu RAIO-X em linguagem simples, sem termos técnicos:
+• As 3 tarefas que a IA pode assumir já nesta semana
+• Quantas horas por semana eu ganho com isso (uma estimativa realista por tarefa e o total)
+• O primeiro pedido pronto para eu copiar e usar amanhã
+
+Seja direto, em no máximo 15 linhas. Comece agora pela pergunta 1.</pre></div>
+  <p class="dica">O botão não copiou? Segure o dedo no texto, toque em <b>Selecionar tudo</b> e depois em <b>Copiar</b>.</p>
+  <p>A IA vai fazer <b>3 perguntas, uma de cada vez</b>. Responda com detalhes, como se estivesse falando com um consultor. Ainda não tem negócio? Responda sobre a sua ideia ou o seu trabalho de hoje. Não tem nenhuma IA no celular? Abra <b>chatgpt.com</b> no navegador.</p>
+</section>
+<p class="aviso guarde"><b>Guarde este link:</b> salve nos favoritos ou mande para você mesmo no WhatsApp. O desafio continua amanhã, com o dia 2.</p>
+
+<nav>
+  <a href="#desafio">Desafio de 7 dias</a><a href="#conectores">Conectores de pesquisa</a><a href="#prospeccao">Prospecção</a><a href="#crm">CRM</a><a href="#rotinas">Rotinas</a><a href="#primeira-skill">Sua primeira skill</a><a href="#conteudo">Time de conteúdo</a><a href="#orquestrador">Orquestrador</a><a href="#flow">Foto e vídeo: Google Flow</a><a href="#instalar">Como instalar uma skill</a><a href="#seguranca">Segurança</a>
+</nav>
+
+<section id="desafio">
+  <h2>Desafio de 7 dias</h2>
+  <p>Um passo por dia, uns 15 minutos cada. O dia 1 você faz na aula: o Raio-X. Toque em um dia para abrir.</p>
+
+  <details class="dia"><summary><span class="dn">Dia 1</span>Raio-X<em>na aula</em></summary><div class="dia-corpo">
+    <p>Fez o Raio-X na aula? O dia 1 está cumprido. Ainda não fez? Ele está <a href="#raio-x">no começo desta página</a>.</p>
+    <p class="aviso"><b>Lição de casa:</b> escolha uma das tarefas do seu Raio-X e anote quanto tempo ela leva hoje. No dia 7 você mede de novo.</p>
+  </div></details>
+
+  <details class="dia"><summary><span class="dn">Dia 2</span>O manual do seu negócio</summary><div class="dia-corpo">
+    <p>Lembra da Ana e da skill de orçamento? Hoje você escreve o <b>manual</b> de uma tarefa sua. No dia 5, ele vira a sua skill.</p>
+    <div class="bloco"><div class="bloco-topo"><span>Copie, troque o que está entre [colchetes] e cole na sua IA</span><button class="copiar" data-alvo="p-d2-manual">Copiar</button></div><pre id="p-d2-manual">Quero escrever o manual de uma tarefa que eu repito toda semana: [ex.: fazer orçamento / responder cliente / montar o post da semana]. Me faça perguntas, uma de cada vez, até entender exatamente como eu faço: o passo a passo, as minhas regras e preços, o meu jeito de falar e um exemplo pronto. No final, escreva o manual em tópicos, pronto para eu entregar a um funcionário novo.</pre></div>
+    <p class="aviso">Salve o manual numa nota do celular: você vai usar no dia 5. Leva uns 15 minutos.</p>
+  </div></details>
+
+  <details class="dia"><summary><span class="dn">Dia 3</span>Conecte o e-mail e a agenda</summary><div class="dia-corpo">
+    <p>Hoje a IA ganha a chave de duas salas da sua empresa: o e-mail e a agenda. Escolha a sua IA:</p>
+    <div class="grade">
+      <div class="card"><h3>Gemini <span class="tag gratis">grátis, pelo celular</span></h3><ol class="passos"><li>Abra o app Gemini com a conta do seu Gmail.</li><li>Menu → <b>Personalizar</b> → <b>Conectores</b>.</li><li>Ligue o <b>Google Workspace</b> (é ele que traz o Gmail e a Agenda).</li><li>Digite: <span class="cmd">@Gmail resuma meus e-mails importantes de hoje</span></li></ol><p>Não respondeu? Ligue o <b>Histórico do Gemini</b> e, no app do Gmail, Configurações → sua conta → ligue os <b>recursos inteligentes</b>.</p></div>
+      <div class="card"><h3>ChatGPT <span class="tag pago">Gmail e Agenda no Plus</span></h3><ol class="passos"><li>Menu lateral → <b>Plugins</b>.</li><li>Escolha Gmail, Google Agenda ou Outlook → <b>Conectar</b> → entre e autorize.</li></ol><p>Antes de conectar, desligue <b>"Melhorar o modelo para todos"</b> (Configurações → Controles de dados).</p></div>
+      <div class="card"><h3>Claude <span class="tag gratis">Outlook no grátis</span></h3><ol class="passos"><li><b>Personalizar</b> → <b>Conectores</b>.</li><li>Escolha Gmail, Google Agenda ou Outlook → <b>Conectar</b> (a primeira vez, pelo navegador).</li><li>Em cada ação, deixe <b>"Precisa de aprovação"</b>.</li></ol><p>Outlook e Hotmail funcionam no plano grátis.</p></div>
+    </div>
+    <p class="aviso"><b>3 regras de segurança:</b> comece só lendo (enviar e apagar, só depois); leia e confira tudo antes de aprovar; dado de cliente, só o necessário (é lei, LGPD).</p>
+  </div></details>
+
+  <details class="dia"><summary><span class="dn">Dia 4</span>O resumo da sua semana</summary><div class="dia-corpo">
+    <p>Com o e-mail conectado (dia 3), peça. No Gemini, comece com <span class="cmd">@Gmail</span> antes do pedido.</p>
+    <div class="bloco"><div class="bloco-topo"><span>O resumo da semana</span><button class="copiar" data-alvo="p-d4-resumo">Copiar</button></div><pre id="p-d4-resumo">Resuma meus e-mails desta semana: quem está esperando resposta, o que é urgente e o que pode esperar. Depois escreva rascunhos das 3 respostas mais urgentes, num tom educado e direto.</pre></div>
+    <div class="bloco"><div class="bloco-topo"><span>Bônus · a sua agenda</span><button class="copiar" data-alvo="p-d4-agenda">Copiar</button></div><pre id="p-d4-agenda">Olhe a minha agenda da semana que vem e me diga onde tenho tempo livre para prospectar clientes.</pre></div>
+    <p class="aviso">A IA escreve, <b>quem aprova é você</b>. Leia tudo antes de enviar.</p>
+    <p>Não conseguiu conectar ontem? Copie e cole alguns e-mails na conversa (sem CPF, cartão ou senha) e faça o mesmo pedido.</p>
+  </div></details>
+
+  <details class="dia"><summary><span class="dn">Dia 5</span>Crie a sua primeira skill</summary><div class="dia-corpo">
+    <p>Pegue o manual que você escreveu no dia 2.</p>
+    <div class="grade">
+      <div class="card"><h3>Gemini <span class="tag gratis">grátis, pelo celular</span></h3><p>No Gemini, skill se chama <b>Habilidade</b>.</p><ol class="passos"><li>Menu → <b>Personalizar</b> → <b>Habilidades</b>.</li><li><b>Criar</b> → <b>"Criar com o Gemini"</b>.</li><li>Cole o seu manual e explique quando ele deve ser usado.</li><li>Revise e salve.</li><li>Para usar: digite <span class="cmd">/</span> e escolha a habilidade.</li></ol></div>
+      <div class="card"><h3>ChatGPT</h3><ol class="passos"><li><b>Plugins</b> → aba <b>Habilidades</b>.</li><li><b>"Criar pelo chat"</b> → cole o seu manual.</li><li>Revise e salve. Depois, é só pedir a tarefa.</li></ol><p>Não apareceu a aba Habilidades? Toque em <b>+</b> → <b>Novo projeto</b>, cole o manual nas instruções do projeto e converse dentro dele.</p></div>
+      <div class="card"><h3>Claude <span class="tag gratis">grátis</span></h3><ol class="passos"><li>Configurações → <b>Capacidades</b> → ligue a execução de código.</li><li><b>Personalizar</b> → <b>Skills</b> → ligue o <b>skill-creator</b>.</li><li>Na conversa: <span class="cmd">Use o skill-creator para criar uma skill com este manual:</span> e cole o seu manual.</li><li>Revise e salve.</li></ol></div>
+    </div>
+    <p class="aviso"><b>Teste agora:</b> peça a tarefa do jeito mais simples possível e veja a IA seguir o <b>seu</b> padrão. Mais detalhes na parte <a href="#primeira-skill">05 do kit</a>.</p>
+  </div></details>
+
+  <details class="dia"><summary><span class="dn">Dia 6</span>Ensine alguém<em>o meu preferido</em></summary><div class="dia-corpo">
+    <blockquote>"Foste fiel no pouco, sobre o muito te colocarei." (Mateus 25:21)</blockquote>
+    <p>Talento que se multiplica é talento que se compartilha. Hoje, escolha <b>uma pessoa</b>: alguém da equipe, o seu cônjuge, um filho, um amigo que empreende.</p>
+    <ol class="passos"><li>Mostre o seu Raio-X e a skill que você criou.</li><li>Mande pra ela o link desta página: o Raio-X está logo no começo.</li><li>Fique do lado enquanto ela faz o dela.</li></ol>
+    <p>Você não precisa saber tudo pra ensinar. Precisa só estar um passo à frente.</p>
+  </div></details>
+
+  <details class="dia"><summary><span class="dn">Dia 7</span>Meça e conte</summary><div class="dia-corpo">
+    <p>Lembra da tarefa que você anotou no dia 1? Faça ela de novo, agora com a IA, e marque o tempo.</p>
+    <div class="bloco"><div class="bloco-topo"><span>Anote neste formato</span><button class="copiar" data-alvo="p-d7-conta">Copiar</button></div><pre id="p-d7-conta">Meu negócio:
+A tarefa:
+Antes: ___ minutos
+Agora: ___ minutos
+O que mudou:</pre></div>
+    <p>Não precisa ser um resultado gigante. Vale cada minuto devolvido pra sua semana. Se quiser, me conte no Instagram: <a href="https://instagram.com/luanmatos.ia" target="_blank" rel="noopener">@luanmatos.IA</a>.</p>
+    <p class="aviso"><b>Depois dos 7 dias, vem a próxima aula,</b> pra gente implementar junto: conectores, skills, plugins e automações. O aviso sai no Instagram <a href="https://instagram.com/luanmatos.ia" target="_blank" rel="noopener">@luanmatos.IA</a>.</p>
+  </div></details>
+</section>
+
+<div class="kit-cab" id="kit">
+  <span class="rot">Kit do aluno</span>
+  <h2>O seu time de IA</h2>
+  <p>Tudo o que apareceu na aula, pronto para usar: os pedidos para copiar e as skills para baixar. Comece pelo que resolve a sua maior dor. Não precisa fazer tudo de uma vez.</p>
+</div>
+
+<section id="conectores">
+  <h2><i>01</i>Conectores para pesquisar</h2>
+  <p>Conector é a chave que você dá para a IA abrir uma sala da sua empresa. Para pesquisar, estes dois são os melhores para começar.</p>
+  <div class="grade">
+    <div class="card">
+      <h3>Apify</h3>
+      <p>Puxa dados públicos do Google Maps e das redes sociais: nome, telefone, nota e número de avaliações.</p>
+      <ol class="passos">
+        <li>Crie a conta grátis em <a href="https://apify.com" target="_blank" rel="noopener">apify.com</a>. Não pede cartão e dá <b>US$ 5 de crédito por mês</b>.</li>
+        <li>No Claude: <b>Personalizar → Conectores</b>, busque <span class="cmd">Apify</span> e clique em <b>Conectar</b>.</li>
+        <li>Entre com a sua conta da Apify e autorize.</li>
+      </ol>
+      <p><b>Claude:</b> funciona no grátis <span class="tag gratis">grátis</span><br><b>ChatGPT e Gemini:</b> não achamos conector oficial.</p>
+    </div>
+    <div class="card">
+      <h3>Firecrawl</h3>
+      <p>Lê as páginas da internet de verdade (não só o título): notícias, concorrentes e o que está em alta.</p>
+      <ol class="passos">
+        <li>Crie a conta grátis em <a href="https://www.firecrawl.dev" target="_blank" rel="noopener">firecrawl.dev</a>: <b>1.000 créditos por mês</b>, sem cartão.</li>
+        <li>No Claude: <b>Personalizar → Conectores</b>, busque <span class="cmd">Firecrawl</span> e clique em <b>Conectar</b>.</li>
+        <li>Entre com a sua conta e aprove.</li>
+      </ol>
+      <p><b>Claude:</b> funciona no grátis <span class="tag gratis">grátis</span><br><b>ChatGPT:</b> Plugins → busque "Firecrawl" → Instalar <span class="tag conferir">plano a conferir</span></p>
+    </div>
+  </div>
+  <p class="aviso">Ligue sempre pelo menu do próprio app (Personalizar → Conectores, ou Plugins no ChatGPT). Nunca cole senha nem chave numa conversa.</p>
+</section>
+
+<section id="prospeccao">
+  <h2><i>02</i>Prospecção: negócio bom, presença ruim</h2>
+  <p>Para quem vende para outras empresas (site, marketing, contabilidade, fotografia, cestas corporativas...). A skill acha negócios com muitas avaliações no Google que ainda não têm um site de verdade e escreve uma mensagem de WhatsApp para cada um.</p>
+  <div class="card">
+    <h3>As 3 etapas</h3>
+    <ol class="passos">
+      <li><b>Extrair:</b> a Apify puxa do Google Maps os negócios do ramo na sua cidade.</li>
+      <li><b>Filtrar:</b> ficam os que têm 20 avaliações ou mais, nota 4 ou mais e nenhum site próprio.</li>
+      <li><b>Abordar:</b> uma mensagem pronta, citando a nota e as avaliações.</li>
+    </ol>
+    <p><b>Precisa de:</b> Claude (funciona no grátis) com o conector da Apify ligado.</p>
+    <div class="baixar"><a class="btn" href="baixar/prospeccao-local.zip" download>⬇ Baixar a skill de prospecção</a><a class="ver" href="skills/prospeccao-local/SKILL.md" target="_blank" rel="noopener">ler o texto da skill</a></div>
+  </div>
+  <div class="bloco"><div class="bloco-topo"><span>Se preferir, peça para o Claude instalar</span><button class="copiar" data-alvo="p-prosp-instalar">Copiar</button></div><pre id="p-prosp-instalar">Instale a skill que está no arquivo prospeccao-local.zip, na minha pasta Downloads. Me avise quando estiver pronta.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Depois, numa conversa nova, é só pedir</span><button class="copiar" data-alvo="p-prosp-usar">Copiar</button></div><pre id="p-prosp-usar">prospectar [oficinas mecânicas] em [Campinas]</pre></div>
+  <p class="aviso"><b>Você revisa e envia, uma mensagem por vez.</b> Nada de disparo em massa: incomoda as pessoas e pode bloquear o seu número no WhatsApp.</p>
+</section>
+
+<section id="crm">
+  <h2><i>03</i>CRM: o cliente não some mais</h2>
+  <p>Um quadro com cada cliente na etapa da venda e um painel que avisa quem está esfriando. O pedido abaixo manda a IA <b>planejar antes de construir</b>: ela mostra o plano, você aprova, e ela monta.</p>
+  <p><b>Onde usar:</b> fica melhor no Claude, no computador. Quem tem Claude Code (plano pago) pode usar o modo <b>Plan</b>.</p>
+  <div class="bloco"><div class="bloco-topo"><span>Pedido do CRM · troque o que está entre [colchetes]</span><button class="copiar" data-alvo="p-crm">Copiar</button></div><pre id="p-crm">Quero um CRM simples para o meu negócio, para eu nunca mais perder uma venda por esquecimento.
+
+ANTES DE CONSTRUIR: me mostre o plano em tópicos (telas, campos e regras) e espere eu aprovar. Só depois construa.
+
+MEU NEGÓCIO: [ex.: faço sites para pequenas empresas / confeitaria que vende cestas para empresas]
+QUEM USA: eu, no computador e no celular.
+
+1. FUNIL DE VENDAS
+Etapas: Novo contato → Conversando → Orçamento enviado → Negociando → Fechado. E uma etapa Perdido, que pede o motivo.
+Mostre como quadro (uma coluna por etapa, eu arrasto o cartão de uma para outra) e também como lista. Lembre qual das duas eu usei por último.
+No celular, em vez de arrastar, cada cartão tem um botão &quot;Mover para...&quot;.
+No topo de cada coluna: quantos clientes e a soma dos valores.
+Fechados e perdidos saem do quadro, mas ficam guardados num histórico.
+
+2. CADA CLIENTE
+Nome, empresa, telefone, e-mail, o que quer comprar, valor estimado, etapa, próxima ação com data e anotações com data.
+
+3. TAREFAS
+Tipos: ligação, mensagem, reunião, enviar orçamento, cobrar retorno.
+Cada tarefa tem cliente, data e situação (a fazer, feita, cancelada). Tarefa vencida aparece como atrasada.
+
+4. PAINEL DO DIA (a tela inicial)
+- O que eu preciso fazer hoje.
+- As tarefas atrasadas.
+- Quem está esfriando, com o motivo e a ação sugerida:
+  • orçamento enviado há 5 dias ou mais, sem resposta;
+  • cliente sem nenhuma ação há 15 dias;
+  • cliente sem próxima ação marcada.
+- O total em negociação e quanto eu fechei no mês.
+
+5. REGRAS
+- Cliente novo entra em Novo contato.
+- Só o nome é obrigatório. Se faltar, avise com clareza.
+- Busca por nome e filtro por etapa.
+- Os dados continuam salvos quando eu fechar e abrir de novo. Se não der para salvar onde você está, me avise e crie botões para exportar e importar uma planilha.
+- Toda tela vazia explica o que fazer (ex.: &quot;Ninguém em Negociando ainda. Que tal mover alguém?&quot;).
+
+6. ESTÁ PRONTO QUANDO EU CONSEGUIR
+Cadastrar um cliente, achar pela busca, arrastar de etapa e ver a mudança na lista, criar e concluir uma tarefa, ver quem está esfriando, e fechar e abrir sem perder nada.
+
+Comece com 8 clientes de exemplo, com nomes inventados, para eu ver funcionando. Use linguagem simples na tela, sem termos técnicos.</pre></div>
+</section>
+
+<section id="rotinas">
+  <h2><i>04</i>Rotinas: a IA trabalha no horário que você marcar</h2>
+  <p>Você escreve o pedido uma vez, escolhe o horário, e a IA faz sozinha. As três abaixo <b>só leem</b>: nada é enviado sem você.</p>
+  <div class="grade">
+    <div class="card"><h3>ChatGPT <span class="tag gratis">grátis, com limite</span></h3><p><b>Agendadas → Nova tarefa</b>, ou peça na conversa: "todo dia às 7h, faça...". No grátis: até 3 tarefas, no máximo 1 vez por dia e sem hora exata.</p></div>
+    <div class="card"><h3>Claude <span class="tag pago">Pro para cima</span></h3><p>Barra lateral <b>Agendados → Nova tarefa</b>, ou peça na conversa: "toda segunda às 9h, faça...". Roda na nuvem, mesmo com o computador desligado.</p></div>
+    <div class="card"><h3>Gemini <span class="tag pago">AI Plus para cima</span></h3><p>Peça na conversa: "todo dia às 7h, faça...". Para ver e pausar: <b>Programado</b> no computador, <b>Agendadas</b> no celular. Até 10 ações.</p></div>
+  </div>
+  <p class="aviso">As rotinas de e-mail e agenda precisam do conector de e-mail ligado. No ChatGPT, Gmail e Google Agenda são do plano Plus; no Gemini, Gmail e Agenda são grátis.</p>
+  <div class="bloco"><div class="bloco-topo"><span>Rotina 1 · Ideias de post do dia · todo dia, 6h30</span><button class="copiar" data-alvo="p-rot1">Copiar</button></div><pre id="p-rot1">Prepare as minhas ideias de post de hoje.
+
+MEU NEGÓCIO: [ex.: confeitaria artesanal]
+MEU PÚBLICO: [ex.: mães de 30 a 45 anos da minha cidade]
+COMO EU FALO: [ex.: carinhosa, simples, sem exagero]
+
+1. Pesquise na internet notícias e assuntos dos últimos 7 dias ligados ao meu ramo, em fontes confiáveis (grandes portais e sites do setor).
+2. Escolha os 3 com mais chance de gerar conversa com o meu público.
+3. Para cada um, me entregue:
+   - o gancho: a primeira frase do vídeo ou da capa (até 12 palavras);
+   - o roteiro em 3 linhas: começo, meio e chamada para ação;
+   - a legenda pronta, com uma pergunta no fim e até 5 hashtags;
+   - o formato sugerido (Reels, carrossel ou story) e o porquê;
+   - a fonte: veículo, data e link.
+4. Regras: nada inventado; todo dado precisa estar na fonte. Nada de notícia trágica. Nada de promessa de resultado. Se não achar 3 boas, entregue menos e diga isso.
+
+Entregue curto e organizado, para eu ler no celular, com a melhor ideia primeiro.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Rotina 2 · Meu dia em 1 minuto · dias úteis, 7h</span><button class="copiar" data-alvo="p-rot2">Copiar</button></div><pre id="p-rot2">Monte o meu resumo &quot;Meu dia em 1 minuto&quot;, usando o meu e-mail e a minha agenda.
+
+REGRA PRINCIPAL: só leitura. Não envie, não apague, não arquive e não marque nada como lido. Os rascunhos ficam só aqui, na sua resposta.
+
+1. A AÇÃO Nº 1: no topo, a coisa mais importante do dia, com o porquê em uma frase.
+2. AGENDA DE HOJE: os compromissos em ordem de horário. Para cada reunião, procure no e-mail a última conversa com aquela pessoa e me diga, em uma frase, o que eu preciso lembrar.
+3. E-MAILS QUE PEDEM RESPOSTA: das últimas 24 horas (72 horas na segunda-feira), no máximo 5, só de pessoas reais, do mais urgente para o menos urgente. Para cada um: quem mandou, o que pede e um rascunho de resposta de 2 ou 3 frases, no meu tom (direto e educado).
+4. ATENÇÃO: conflitos de horário, pagamento com problema ou algo fora do ar.
+5. LISTA DO DIA: até 5 tarefas, juntando tudo.
+
+Ignore newsletters, propaganda e códigos de verificação. Nunca mostre senhas, números de cartão ou CPF.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Rotina 3 · Caixa de entrada em ordem · 8h e 14h</span><button class="copiar" data-alvo="p-rot3">Copiar</button></div><pre id="p-rot3">Organize a minha caixa de entrada desde a última vez (no máximo as últimas 24 horas).
+
+REGRA PRINCIPAL: só leitura. Não envie, não responda, não apague, não arquive e não marque nada como lido.
+
+1. Separe os e-mails em 4 grupos:
+   - URGENTE: cliente esperando resposta hoje, dinheiro parado, algo fora do ar, segurança da conta.
+   - ESTA SEMANA: pessoa real pedindo algo que pode esperar.
+   - SÓ PARA LER: avisos e relatórios úteis.
+   - LIXO: propaganda e newsletter que eu nunca abro.
+2. No começo, uma frase: &quot;Chegaram X e-mails. Você precisa olhar só Y.&quot;
+3. Para cada urgente: quem mandou, o assunto, por que é urgente, o que eu devo fazer e um rascunho de resposta curto, no meu tom.
+4. No fim: os 3 remetentes que mais mandaram lixo, para eu me descadastrar.
+
+Não mostre CPF, número de cartão nem links de login.</pre></div>
+</section>
+
+<section id="primeira-skill">
+  <h2><i>05</i>A sua primeira skill</h2>
+  <p>Skill é o manual de uma tarefa que você repete: você explica uma vez, e a IA faz sempre do seu jeito. Comece pela tarefa que você já explicou dez vezes para alguém.</p>
+  <div class="grade">
+    <div class="card"><h3>Claude <span class="tag gratis">grátis</span></h3><p>Ligue o <b>skill-creator</b>, o criador de skills oficial da Anthropic: <b>Personalizar → Habilidades (Skills)</b>. Antes, em <b>Configurações → Capacidades</b>, ligue a execução de código. Depois comece o pedido com "Use o skill-creator para...".</p></div>
+    <div class="card"><h3>ChatGPT <span class="tag conferir">liberação aos poucos</span></h3><p><b>Plugins → Habilidades → Criar pelo chat</b>. Se a aba não aparecer, crie um <b>Projeto</b> (+ → Novo projeto) e cole o manual nas instruções.</p></div>
+    <div class="card"><h3>Gemini <span class="tag gratis">grátis</span></h3><p><b>Personalizar → Habilidades → Criar → Criar com o Gemini</b>, conversando. Para usar, digite <span class="cmd">/</span> e escolha a habilidade.</p></div>
+  </div>
+  <div class="bloco"><div class="bloco-topo"><span>Pedido para criar a sua primeira skill</span><button class="copiar" data-alvo="p-skill1">Copiar</button></div><pre id="p-skill1">Quero criar a minha primeira skill: um manual que você vai seguir sempre que eu pedir esta tarefa.
+
+A TAREFA: [ex.: fazer orçamento de bolo / responder cliente que pergunta o preço / montar o post da semana]
+POR QUE ELA ME TOMA TEMPO: [uma frase]
+
+Me entreviste, uma pergunta de cada vez, até entender:
+1. Quando a skill deve ser usada (que pedido meu dispara ela).
+2. O passo a passo que eu sigo hoje.
+3. As minhas regras, preços e prazos.
+4. O meu jeito de falar com o cliente.
+5. Um exemplo de resultado bom e o que eu nunca aceito.
+
+Depois escreva a skill completa, me mostre e só salve quando eu aprovar.</pre></div>
+</section>
+
+<section id="conteudo">
+  <h2><i>06</i>O time de conteúdo</h2>
+  <p>Três skills, cada uma faz uma coisa só, e uma passa o trabalho para a outra: <b>pesquisa → copy → design</b>. Baixe as prontas ou crie as suas com os pedidos abaixo.</p>
+  <div class="grade">
+    <div class="card"><h3>1 · Pesquisa</h3><p>Acha sobre o que vale falar, com fonte. Usa o Firecrawl, se estiver ligado.</p><div class="baixar"><a class="btn" href="baixar/pesquisa-de-pauta.zip" download>⬇ Baixar</a><a class="ver" href="skills/pesquisa-de-pauta/SKILL.md" target="_blank" rel="noopener">ler o texto da skill</a></div></div>
+    <div class="card"><h3>2 · Copy</h3><p>Escreve o carrossel no seu tom: capa, slides e legenda, com os fatos conferidos.</p><div class="baixar"><a class="btn" href="baixar/copy-de-carrossel.zip" download>⬇ Baixar</a><a class="ver" href="skills/copy-de-carrossel/SKILL.md" target="_blank" rel="noopener">ler o texto da skill</a></div></div>
+    <div class="card"><h3>3 · Design</h3><p>Monta as artes em 1080 x 1350. As imagens saem do gerador de imagens do <b>ChatGPT</b>.</p><div class="baixar"><a class="btn" href="baixar/arte-de-carrossel.zip" download>⬇ Baixar</a><a class="ver" href="skills/arte-de-carrossel/SKILL.md" target="_blank" rel="noopener">ler o texto da skill</a></div></div>
+  </div>
+  <h3>Ou crie as suas, com o skill-creator</h3>
+  <div class="bloco"><div class="bloco-topo"><span>Skill 1 · pesquisa</span><button class="copiar" data-alvo="p-sk-pesq">Copiar</button></div><pre id="p-sk-pesq">Use o skill-creator para criar uma skill de pesquisa de pauta para o meu ramo.
+Toda vez que eu usar, ela me pergunta o assunto e o público. Ela pesquisa com o Firecrawl (se não estiver ligado, com a busca da própria IA) e me entrega 5 pautas, cada uma com a fonte (veículo, data e link).
+Quero uma skill nova, do zero. Me faça as perguntas que faltarem, uma de cada vez.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Skill 2 · copy</span><button class="copiar" data-alvo="p-sk-copy">Copiar</button></div><pre id="p-sk-copy">Use o skill-creator para criar a próxima etapa do meu time de conteúdo: uma skill de copy.
+Ela recebe a pauta escolhida pela skill de pesquisa e escreve um carrossel no meu tom: 3 opções de capa, de 6 a 8 slides e a legenda. Ela confere cada fato com a fonte antes de entregar.
+Me entreviste sobre o meu jeito de falar, uma pergunta de cada vez.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Skill 3 · design</span><button class="copiar" data-alvo="p-sk-arte">Copiar</button></div><pre id="p-sk-arte">Use o skill-creator para criar a etapa de design do meu time de conteúdo.
+A skill recebe o texto do carrossel e monta as artes em 1080 x 1350, com as cores da minha marca. Quando precisar de foto ou ilustração, ela escreve o pedido de imagem para eu gerar no ChatGPT.
+Regra: no máximo um número gigante por carrossel.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Teste duas juntas (combinação de skills)</span><button class="copiar" data-alvo="p-sk-juntas">Copiar</button></div><pre id="p-sk-juntas">Pesquise sobre [TEMA] com a minha skill de pesquisa e, com a pauta que eu escolher, escreva o carrossel com a minha skill de copy.
+Me mostre o resultado de cada etapa antes de seguir para a próxima.</pre></div>
+  <p class="aviso"><b>Imagens:</b> no ChatGPT, a skill de design gera as imagens direto (o grátis tem limite). No Claude, ela monta as artes e escreve o pedido de imagem para você colar no ChatGPT.</p>
+</section>
+
+<section id="orquestrador">
+  <h2><i>07</i>Virando time de IA: o orquestrador</h2>
+  <p>Até aqui, quem passa o trabalho de uma skill para a outra é você. O orquestrador é uma skill que chama as outras na ordem certa: você dá o tema e revisa no fim.</p>
+  <div class="card">
+    <p><b>Precisa das 3 skills do time de conteúdo instaladas.</b></p>
+    <div class="baixar"><a class="btn" href="baixar/time-de-conteudo.zip" download>⬇ Baixar o orquestrador</a><a class="ver" href="skills/time-de-conteudo/SKILL.md" target="_blank" rel="noopener">ler o texto da skill</a></div>
+  </div>
+  <div class="bloco"><div class="bloco-topo"><span>Para usar</span><button class="copiar" data-alvo="p-orq-usar">Copiar</button></div><pre id="p-orq-usar">Roda o time de conteúdo sobre [TEMA], para [PÚBLICO]. Pode seguir sozinho até o fim.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Ou crie o seu, com o skill-creator</span><button class="copiar" data-alvo="p-orq-criar">Copiar</button></div><pre id="p-orq-criar">Use o skill-creator para criar uma skill orquestradora do meu time de conteúdo.
+Ela recebe só o tema, chama a skill de pesquisa, passa a pauta escolhida para a skill de copy e o texto para a skill de design. No fim, me entrega o post pronto e diz em uma linha o que cada etapa fez.
+Nada é publicado sem eu revisar.</pre></div>
+  <div class="baixar"><a class="btn" href="baixar/kit-completo.zip" download>⬇ Baixar o kit completo (5 skills + todos os pedidos)</a></div>
+</section>
+
+<section id="flow">
+  <h2><i>08</i>Foto e vídeo do produto: Google Flow</h2>
+  <p>O Flow é o estúdio de imagem e vídeo do Google. Com a sua conta Google, você ganha <b>50 créditos por dia, de graça</b>. O que sobra não passa para o dia seguinte.</p>
+  <div class="card">
+    <ol class="passos">
+      <li>Entre em <b>flow.google.com</b> e clique em <b>Novo projeto</b>.</li>
+      <li>Na caixa de baixo, abra as configurações e escolha <b>Imagem</b>. Mande a foto do produto pelo <b>+</b> e cole o pedido 1.</li>
+      <li>Para animar: mude para <b>Vídeo → Frames</b>, coloque a foto pronta em <b>Início</b>, escolha o modelo <b>Veo 3.1 Lite</b> e cole o pedido 2.</li>
+      <li>Antes de enviar, confira o custo embaixo da caixa. No Veo 3.1 Lite, cada vídeo custa <b>10 créditos</b>: até 5 por dia no grátis.</li>
+    </ol>
+  </div>
+  <div class="bloco"><div class="bloco-topo"><span>Pedido 1 · foto profissional</span><button class="copiar" data-alvo="p-flow-foto">Copiar</button></div><pre id="p-flow-foto">Transforme esta foto do meu produto em uma foto profissional de estúdio.
+Mantenha o produto igual: formato, cores, rótulo e textos.
+Fundo [neutro e claro], luz suave, sombra leve, enquadramento de catálogo.</pre></div>
+  <div class="bloco"><div class="bloco-topo"><span>Pedido 2 · animar a foto</span><button class="copiar" data-alvo="p-flow-video">Copiar</button></div><pre id="p-flow-video">A câmera gira devagar em volta do produto, com luz de estúdio suave e o mesmo fundo da foto.
+Movimento calmo. O produto não muda de forma, de cor nem de rótulo.</pre></div>
+  <p class="aviso"><b>Sem assinatura:</b> no horário de pico (por volta das 11h às 14h, horário de Brasília), o vídeo pode não sair; a imagem continua funcionando. Créditos e modelos mudam com frequência: conferido em 04/12/2026.</p>
+</section>
+
+<section id="instalar">
+  <h2><i>09</i>Como instalar uma skill baixada</h2>
+  <div class="grade">
+    <div class="card"><h3>Claude</h3><ol class="passos"><li>Configurações → Capacidades: ligue a execução de código.</li><li><b>Personalizar → Habilidades → Adicionar → Fazer upload de habilidade</b>.</li><li>Escolha o arquivo <span class="cmd">.zip</span>. Não precisa descompactar.</li><li>Abra uma conversa nova.</li></ol></div>
+    <div class="card"><h3>Gemini (no computador)</h3><ol class="passos"><li>Entre em <b>gemini.google.com</b>.</li><li><b>Personalizar → Habilidades → Criar → Enviar</b>.</li><li>Escolha o arquivo <span class="cmd">.zip</span>.</li><li>No celular, use digitando <span class="cmd">/</span>.</li></ol></div>
+    <div class="card"><h3>ChatGPT</h3><ol class="passos"><li>Clique em "ler o texto da skill" e copie tudo.</li><li><b>Plugins → Habilidades → Criar pelo chat</b> e cole o texto.</li><li>Sem a aba Habilidades? Cole nas instruções de um Projeto.</li></ol></div>
+  </div>
+</section>
+
+<section id="seguranca">
+  <h2><i>10</i>Segurança, sempre</h2>
+  <div class="card">
+    <ol class="passos">
+      <li><b>Comece só lendo.</b> Enviar e apagar, só depois.</li>
+      <li><b>Leia e confira tudo antes de aprovar.</b> A IA escreve; quem decide é você.</li>
+      <li><b>Dado de cliente: só o necessário.</b> É lei (LGPD).</li>
+      <li><b>Leia uma skill antes de instalar.</b> Ela é só texto: se tiver algo estranho (pedir senha, mandar dados para fora), não instale.</li>
+      <li><b>Chave e senha nunca vão na conversa.</b> Ligue os conectores pelo menu do app.</li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer>Material da aula "Não Enterre Seu Talento" · BOSS · 07/12/2026 · Luan Matos · @luanmatos.IA<br>Menus e planos conferidos em 03/12/2026 (o Google Flow, em 04/12/2026): os apps mudam rápido; se um nome estiver diferente, procure pelo parecido.</footer>
+<script>
+document.querySelectorAll('button.copiar').forEach(function(b){var rotulo=b.textContent;b.addEventListener('click',function(){
+  var alvo=document.getElementById(b.dataset.alvo),t=alvo.textContent;
+  function ok(){b.textContent='Copiado ✓';b.classList.add('ok');setTimeout(function(){b.textContent=rotulo;b.classList.remove('ok')},1800)}
+  function manual(){var r=document.createRange();r.selectNodeContents(alvo);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Segure o dedo no texto';setTimeout(function(){b.textContent=rotulo},3500)}
+  function plano(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.select();try{a.setSelectionRange(0,t.length)}catch(e){}var feito=false;try{feito=document.execCommand('copy')}catch(e){}document.body.removeChild(a);if(feito){ok()}else{manual()}}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,plano)}else{plano()}
+})});
+</script>
+</body>
+</html>
