@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 290" width="290" height="290">
+  <rect width="290" height="290" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="262" height="262" rx="10" fill="none" stroke="#0A0E15" stroke-width="4" stroke-dasharray="14 10"/>
+  <g fill="#0A0E15" font-family="Bahnschrift, Segoe UI, sans-serif" text-anchor="middle">
+    <text x="145" y="122" font-size="28" font-weight="700">QR DO MATERIAL</text>
+    <text x="145" y="160" font-size="19">a imagem não carregou</text>
+    <text x="145" y="186" font-size="19">(midia/qr-material.svg)</text>
+  </g>
+</svg>
