@@ -1187,6 +1187,10 @@
 <script src="motor.js?v=2026-12-07b"></script>
 <script>
 {
+  // versão pública não tem falas nem notas: o P (modo apresentador) abriria uma janela vazia.
+  // Escuta na captura da window, antes do motor.js (que escuta no document).
+  addEventListener("keydown", (e) => { if (e.key === "p" || e.key === "P") e.stopImmediatePropagation(); }, true);
+  if (new URLSearchParams(location.search).has("apresentador")) location.replace(location.pathname);
   const tecla = (k) => document.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
   let x0 = null, y0 = 0;
   addEventListener("touchstart", (e) => { x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY; }, { passive: true });
